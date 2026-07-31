@@ -791,9 +791,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code># A tibble: 3 × 3
   Treatment   MeanResponse SDResponse
   &lt;fct&gt;              &lt;dbl&gt;      &lt;dbl&gt;
-1 Control             127.       117.
-2 Treatment 1        -719.      1122.
-3 Treatment 2        1289.       871.</code></pre>
+1 Control             116.       114.
+2 Treatment 1        -676.      1184.
+3 Treatment 2        1236.       796.</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>df_1_summary_year<span class="ot">&lt;-</span>df_1 <span class="sc">%&gt;%</span> </span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Treatment,Year) <span class="sc">%&gt;%</span> </span>
@@ -813,16 +813,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 # Groups:   Treatment [3]
    Treatment  Year MeanResponse SDResponse
    &lt;fct&gt;     &lt;dbl&gt;        &lt;dbl&gt;      &lt;dbl&gt;
- 1 Control    1950         9.77       46.2
- 2 Control    1951        27.2        30.7
- 3 Control    1952        35.5        15.7
- 4 Control    1953        14.4        35.6
- 5 Control    1954        34.5        39.7
- 6 Control    1955        20.6        36.1
- 7 Control    1956        21.3        55.8
- 8 Control    1957        20.5        46.3
- 9 Control    1958        22.1        31.3
-10 Control    1959        57.6        59.9
+ 1 Control    1950        2.34        23.1
+ 2 Control    1951        0.272       37.3
+ 3 Control    1952       15.8         23.5
+ 4 Control    1953       34.1         35.4
+ 5 Control    1954       28.1         49.3
+ 6 Control    1955       39.3         38.5
+ 7 Control    1956       -4.99        59.6
+ 8 Control    1957       32.9         30.9
+ 9 Control    1958       25.5         50.2
+10 Control    1959       28.6         29.1
 # ℹ 212 more rows</code></pre>
 </div>
 </div>
