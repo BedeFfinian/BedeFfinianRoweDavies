@@ -95,8 +95,8 @@ library(geodata)
 library(patchwork)
 
 avgtemp <- worldclim_tile(var="tavg",
-                          lon=-25.5,lat=37.8,
-                          path=tempdir())
+                          lon=-25.5,lat=37.8, 
+                           path=here::here('data/rs/'))
 
 avgtemp_SM<-avgtemp %>% 
   crop(Grouped_Classification)%>% 
@@ -110,7 +110,7 @@ p1<-ggplot()+
 
 
 Elevation_SM<-elevation_3s(lon=-25.5,lat=37.8, 
-                           path=tempdir())%>% 
+                           path=here::here('data/rs/'))%>% 
   crop(Grouped_Classification)
 
 p2<-ggplot()+
@@ -119,8 +119,8 @@ p2<-ggplot()+
   scale_fill_hypso_c("dem_poster",na.value = NA)+
   theme_classic()
 
-avgprec_SM <- worldclim_tile(var="prec",lon=-25.5,lat=37.8,
-                             path=tempdir())%>% 
+avgprec_SM <- worldclim_tile(var="prec",lon=-25.5,lat=37.8, 
+                           path=here::here('data/rs/'))%>% 
   crop(Grouped_Classification) %>% 
   mean()
 
@@ -200,11 +200,11 @@ So our temperature raster is the lowest resolution (same as Precipitation) so we
 #| fig.width: 8
 #| fig.height: 8
 
-Elevation_Low_max<-resample(Elevation_SM,avgtemp_SM,method="max")
-Elevation_Low_min<-resample(Elevation_SM,avgtemp_SM,method="min")
-Elevation_Low_average<-resample(Elevation_SM,avgtemp_SM,method="average")
-Elevation_Low_bilinear<-resample(Elevation_SM,avgtemp_SM,method="bilinear")
-Elevation_Low_cubic<-resample(Elevation_SM,avgtemp_SM,method="cubic")
+Elevation_Low_max<-terra::resample(Elevation_SM,avgtemp_SM,method="max")
+Elevation_Low_min<-terra::resample(Elevation_SM,avgtemp_SM,method="min")
+Elevation_Low_average<-terra::resample(Elevation_SM,avgtemp_SM,method="average")
+Elevation_Low_bilinear<-terra::resample(Elevation_SM,avgtemp_SM,method="bilinear")
+Elevation_Low_cubic<-terra::resample(Elevation_SM,avgtemp_SM,method="cubic")
 
 p5<-ggplot()+
   geom_spatraster(data=Elevation_SM)+
@@ -328,8 +328,8 @@ p15<-ggplot()+
 p16<-ggplot()+
   geom_spatraster(data=Grouped_Classification_Low_mode)+
   labs(title="Low Resolution Mode",fill="")+
-  scale_fill_gradientn(name="",
-                       colors = c("#e86a28",
+  scale_fill_manual(name="",
+                       values = c("#e86a28",
                                   "#008B8B", 
                                   "#fde825", 
                                   "#9fcb41"))+
@@ -347,12 +347,6 @@ To make sure all extents and resolutions are the same we will resample the other
 
 avgprec_Low<-resample(avgprec_SM,avgtemp_SM)
 pop_density_Low<-resample(pop_density,avgtemp_SM)
-
-Grouped_Classification_Low_mode<-Grouped_Classification_Low_mode%>% 
-  tidyterra::mutate(LABEL3=case_when(LABEL3==1~"Farmland",
-                                     LABEL3==2~"Ocean/Water Body",
-                                     LABEL3==3~"Urban",
-                                     LABEL3==4~"Wild Vegetation"))
 
 ```
 
@@ -502,12 +496,7 @@ HighRes_sf<-st_as_sf(HighRes_df,coords=c("x","y"))
 HighRes_Pred_raster <- rast(resolution = res(Grouped_Classification),
                                crs = crs(Grouped_Classification),
                                ext = ext(Grouped_Classification)) %>% 
-  rasterize(vect(HighRes_sf), ., field = "Pred", fun = "min")%>% 
-  tidyterra::mutate(Pred_min=case_when(
-    Pred_min==0~"Farmland",
-    Pred_min==1~"Ocean/Water Body",
-    Pred_min==2~"Urban",
-    Pred_min==3~"Wild Vegetation"))
+  rasterize(vect(HighRes_sf), ., field = "Pred", fun = "min")
 
 
 HighRes_True_Pred_raster<-c(Grouped_Classification,
