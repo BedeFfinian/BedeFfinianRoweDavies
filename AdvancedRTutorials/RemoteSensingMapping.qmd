@@ -24,7 +24,7 @@ We will access some Landsat data from this UCdavis repo. This will create a new 
 
 if (!file.exists("data/rs/samples.rds")) {
     dir.create("data", showWarnings = FALSE)
-    download.file("https://biogeo.ucdavis.edu/data/rspatial/rs.zip", dest = "data/rs.zip")
+    download.file("https://geodata.ucdavis.edu/rspatial/rs.zip", dest = "data/rs.zip")
     unzip("data/rs.zip", exdir="data")
     file.remove("data/rs.zip")
     file.remove("data/rs/LC08_044034_20170614_B8.tif")
@@ -84,7 +84,7 @@ ggplot()+
 
 ## RGB PLotting
 
-We can combine the bands to make a composite image, these will take different bands for true red green blue imagery, or we can also do a false colour image using the Near Infrared band. We set the maximum value, the default is 255 but our data only range from 0 to around 0.7, but even then the majority is below 0.45 (especially across the b2, b3 and b4) so we shall set 0.45 as the max colour. 
+We can combine the bands to make a composite image, these will take different bands for true red green blue imagery, or we can also do a false colour image using the Near Infrared band. We set the maximum value, the default is 255 but our data only range from 0 to around 0.7, but even then the majority is below 0.45 (especially across the b2, b3 and b4) so we shall set 0.45 as the max colour. The geom_spatraster_rgb function now only accepts values over 1, so we multiply all bands of the raster by 10 then use 4.5. 
 
 
 ```{r}
@@ -95,17 +95,17 @@ We can combine the bands to make a composite image, these will take different ba
 library(patchwork)
 
 p1<-ggplot()+
-  geom_spatraster_rgb(data=Combined_Landsat,
+  geom_spatraster_rgb(data=Combined_Landsat*10,
                       r=4,g=3,b=2,
-                      max_col_value = 0.45,
+                      max_col_value = 4.5,
                       interpolate=T)+
   theme_classic()
 
 
 p2<-ggplot()+
-  geom_spatraster_rgb(data=Combined_Landsat,
+  geom_spatraster_rgb(data=Combined_Landsat*10,
                       r=5,g=4,b=3,
-                      max_col_value = 0.45,
+                      max_col_value = 4.5,
                       interpolate=T)+
   theme_classic()
 
@@ -123,9 +123,9 @@ In the zip folder we downloaded earlier someone has also labelled the landcover 
 samp <- readRDS('data/rs/lcsamples.rds')
 
 ggplot()+
-  geom_spatraster_rgb(data=Combined_Landsat,
+  geom_spatraster_rgb(data=Combined_Landsat*10,
                       r=4,g=3,b=2,
-                      max_col_value = 0.45,
+                      max_col_value = 4.5,
                       interpolate=T)+
   geom_spatvector(data=samp,aes(fill=class))+
   labs(fill="Class")+
