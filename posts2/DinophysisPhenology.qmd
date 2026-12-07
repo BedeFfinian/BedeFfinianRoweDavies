@@ -1,0 +1,17 @@
+---
+title: "Dinophysis through good and lean times: Phenology of a toxic dinoflagellate with a kleptoplastidic lifestyle"
+description: "Victor Pochic, Mathilde Schapira, Bede Ffinian Rowe Davies, Maud Martinez-Almoyna, Guillaume Charria, Marc Sourisseau, Elise Evrard, Paula Cohen, Thomas Lacour, Bruno Jesus & Pierre Gernez"
+author:
+  - name: [Victor Pochic; Mathilde Schapira; Bede Ffinian Rowe Davies; Maud Martinez-Almoyna; Guillaume Charria; Marc Sourisseau; Elise Evrard; Paula Cohen; Thomas Lacour; Bruno Jesus; Pierre Gernez]
+image: DinophysisPhenology_Preview.jpg
+id: Co
+date: "12-07-2026"
+categories: [Phytoplankton, Pheology, Water Quality, Monitoring, Co-Author, France]
+---
+
+Link here: [Pochic *et al.,* 2026](https://doi.org/10.1002/lno.70563)
+
+# Abstract
+
+The planktonic dinoflagellate genus Dinophysis is a major source of concern in various coastal regions worldwide, where it regularly contaminates edible shellfish with diarrhetic toxins. Dinophysis is also a peculiar biological model that relies on specialized kleptoplastidy (i.e., acquisition of plastids from a specific prey) for photosynthetic growth. Using data from decades-long monitoring surveys, we studied the phenology of Dinophysis in the European North Eastern Atlantic, with a focus on the French coastline. We identified clear, region-specific seasonal patterns in Dinophysis abundances that appeared to be stable over the study period. In two distinct regions where data on the ciliate prey of Dinophysis (Mesodinium) were available and corroborated by the detection of Mesodinium blooms on satellite images, phenology patterns of the prey and predator followed various scenarios. This sheds new light on how prey availability may or may not control the onset of Dinophysis blooms in different situations. Finally, we focused on periods of low-to-no growth, when Dinophysis is rarely observed in situ. Starvation experiments on laboratory cultures of Dinophysis acuminata, combined with measurements of environmental DNA (eDNA), helped us assess hypotheses on the survival strategies of Dinophysis during unfavorable winter conditions. In the absence of prey, D. acuminata rapidly reduced its vegetative growth and photosynthetic activity. As observed elsewhere, D. acuminata cultures were capable of surviving periods of starvation of more than 2 months and successfully resume growth upon the return of prey. Overall, our work offers new knowledge and perspectives about the ecology of an elusive toxic dinoflagellate.
+
